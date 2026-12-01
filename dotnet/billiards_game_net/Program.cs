@@ -4,12 +4,10 @@
 // under the hood).
 //
 // What this does, in order:
-//   1. Writes /config/display.json via DisplayController.SetSettings:
-//      type = Parallel, backlight on PK7 (active-high),
-//      1024x600 with the panel's timings (ma35-drm actually reads them
-//      from the device tree; the fields here just describe the visible
-//      area that LVGL uses for the canvas).
-//   2. Calls DisplayController.Enable(), which modprobes ma35-drm and
+//   1. Uses the board's display as configured in /config/display.json
+//      (DisplayController.GetDefault). It only reads the settings and never
+//      changes them, so the boot logo and other programs are not affected.
+//   2. Calls DisplayController.Enable(), which loads the panel driver and
 //      raises the backlight.
 //   3. UI.Initialize() wires LVGL to the framebuffer. TouchBridge.Attach()
 //      sets up the input layer; Touch.GetDefault() opens the panel's
@@ -43,32 +41,23 @@ using var sigTerm = PosixSignalRegistration.Create(PosixSignal.SIGTERM, c => { c
 
 Console.WriteLine("billiards_game_net starting");
 
-// -- 1. Write settings --------------------------------------------------------
-
-var settings = new DisplaySettings {
-    Type = DisplayType.Parallel,
-    EnableAtBoot = false,
-    Backlight = new BacklightSettings {
-        Pin = EPN256.Gpio.Pin.PK7,
-        ActivePolarity = SignalPolarity.ActiveHigh,
-    },
-    Parallel = new ParallelLcdSettings {
-        Width = Width,
-        Height = Height,
-        PixelClockHz = 51_200_000,
-        HFrontPorch = 160, HSync = 20, HBackPorch = 160,
-        VFrontPorch = 12,  VSync = 3,  VBackPorch = 23,
-        BitsPerPixel = 16,
-        DataEnablePolarity = SignalPolarity.ActiveHigh,
-        PixelClockEdge = ClockEdge.Rising,
-    },
-};
-DisplayController.SetSettings(settings);
-
-// -- 2. Enable display -------------------------------------------------------
+// -- 1. The board's display, as configured --------------------------------------
+//
+// The panel settings are the board's own (/config/display.json, set with
+// Endpoint Config or DisplayController.SetSettings). This sample only reads
+// them: it never changes them, so the boot logo and any other program on the
+// board keep working exactly as before it ran.
 
 using var display = DisplayController.GetDefault()
-    ?? throw new InvalidOperationException("GetDefault returned null; display.json type is None?");
+    ?? throw new InvalidOperationException(
+        "This board has no display configured (/config/display.json type is none). " +
+        "Set up the 1024x600 panel with Endpoint Config first.");
+if (display.Width != Width || display.Height != Height) {
+    throw new InvalidOperationException(
+        $"This sample is laid out for a {Width}x{Height} panel; the board's display is {display.Width}x{display.Height}.");
+}
+
+// -- 2. Enable display -------------------------------------------------------
 
 Console.WriteLine($"Display: {display.Width}x{display.Height}");
 display.Enable();

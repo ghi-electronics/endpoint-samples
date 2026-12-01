@@ -3,12 +3,10 @@
 // through the Endpoint UI library (LVGL under the hood).
 //
 // What this does, in order:
-//   1. Writes /config/display.json via DisplayController::SetSettings:
-//      type = Parallel, backlight on PK7 (active-high),
-//      1024x600 with the panel's timings (ma35-drm actually reads them
-//      from the device tree; the fields here just describe the visible
-//      area that LVGL uses for the canvas).
-//   2. Calls DisplayController::Enable(), which modprobes ma35-drm and
+//   1. Uses the board's display as configured in /config/display.json
+//      (DisplayController::GetDefault). It only reads the settings and never
+//      changes them, so the boot logo and other programs are not affected.
+//   2. Calls DisplayController::Enable(), which loads the panel driver and
 //      raises the backlight.
 //   3. UI::Initialize() wires LVGL to the framebuffer. TouchBridge::Attach()
 //      sets up the input layer; Touch::GetDefault() opens the panel's
@@ -554,41 +552,27 @@ int main() {
 
     std::printf("billiards_game_cpp starting\n");
 
-    // -- 1. Write settings ---------------------------------------------------
-
-    DisplaySettings settings;
-    settings.Type = DisplayType::Parallel;
-    settings.EnableAtBoot = false;
-
-    BacklightSettings backlight;
-    backlight.Pin = EPN256::Gpio::Pin::PK7;
-    backlight.ActivePolarity = SignalPolarity::ActiveHigh;
-    settings.Backlight = backlight;
-
-    ParallelLcdSettings parallel;
-    parallel.Width = Width;
-    parallel.Height = Height;
-    parallel.PixelClockHz = 51200000;
-    parallel.HFrontPorch = 160;
-    parallel.HSync = 20;
-    parallel.HBackPorch = 160;
-    parallel.VFrontPorch = 12;
-    parallel.VSync = 3;
-    parallel.VBackPorch = 23;
-    parallel.BitsPerPixel = 16;
-    parallel.DataEnablePolarity = SignalPolarity::ActiveHigh;
-    parallel.PixelClockEdge = ClockEdge::Rising;
-    settings.Parallel = parallel;
-
-    DisplayController::SetSettings(settings);
-
-    // -- 2. Enable display ---------------------------------------------------
+    // -- 1. The board's display, as configured ---------------------------------
+    //
+    // The panel settings are the board's own (/config/display.json, set with
+    // Endpoint Config or DisplayController::SetSettings). This sample only
+    // reads them: it never changes them, so the boot logo and any other
+    // program on the board keep working exactly as before it ran.
 
     auto display = DisplayController::GetDefault();
     if (!display) {
-        throw InvalidOperationException("GetDefault returned null; display.json type is None?");
+        throw InvalidOperationException(
+            "This board has no display configured (/config/display.json type is none). "
+            "Set up the 1024x600 panel with Endpoint Config first.");
+    }
+    if (display->Width() != Width || display->Height() != Height) {
+        throw InvalidOperationException(
+            "This sample is laid out for a " + std::to_string(Width) + "x" + std::to_string(Height) +
+            " panel; the board's display is " + std::to_string(display->Width()) + "x" +
+            std::to_string(display->Height()) + ".");
     }
 
+    // -- 2. Enable display ---------------------------------------------------
     std::printf("Display: %dx%d\n", display->Width(), display->Height());
     display->Enable();
     std::printf("IsEnabled=%s\n", display->IsEnabled() ? "true" : "false");
