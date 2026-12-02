@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <!-- The .NET version in the Endpoint firmware -->
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!-- No RuntimeIdentifier: the build keeps the native libendpoint for every
+         board, and F5 deploys only the one the connected board needs. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="GHIElectronics.Endpoint.Pins" Version="0.5.6-preview" />
+    <PackageReference Include="GHIElectronics.Endpoint.Devices.Display" Version="0.5.6-preview" />
+    <PackageReference Include="GHIElectronics.Endpoint.UI" Version="0.5.6-preview" />
+    <PackageReference Include="GHIElectronics.Endpoint.Drawing" Version="0.5.6-preview" />
+    <!-- The EP-Domino24 panel's capacitive touch chip -->
+    <PackageReference Include="GHIElectronics.Endpoint.Drivers.FocalTech.FT5xx6" Version="0.5.6-preview" />
+  </ItemGroup>
+
+  <!-- The dial artwork. F5 copies the output folder to the board, so the
+       program reads it at runtime from AppContext.BaseDirectory. -->
+  <ItemGroup>
+    <Content Include="Resources\**\*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
