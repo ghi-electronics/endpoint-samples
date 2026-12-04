@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <!-- The .NET version in the Endpoint firmware -->
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!-- No RuntimeIdentifier: the build keeps the native libraries for every
+         board, and F5 deploys only the ones the connected board needs. -->
+    <!-- The EPN128 has 128 MB: no background GC thread, no culture data -->
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Give freed memory back to Linux sooner (0 = never bother, 9 = most) -->
+    <RuntimeHostConfigurationOption Include="System.GC.ConserveMemory" Value="5" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="GHIElectronics.Endpoint.Pins" Version="0.5.7-preview" />
+    <PackageReference Include="GHIElectronics.Endpoint.Devices.Sound" Version="0.5.7-preview" />
+    <PackageReference Include="GHIElectronics.Endpoint.Devices.UsbHost" Version="0.5.7-preview" />
+    <!-- Speech to text on the board (Apache-2.0); brings ONNX Runtime with it -->
+    <PackageReference Include="org.k2fsa.sherpa.onnx" Version="2.0.3" />
+  </ItemGroup>
+
+  <!-- The speech model (see Models/LICENSES.md) and the recorded answers
+       (make-voice.cmd), shipped with the program: nothing is downloaded on the board. -->
+  <ItemGroup>
+    <None Include="Models\**\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="Voice\**\*.wav" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
