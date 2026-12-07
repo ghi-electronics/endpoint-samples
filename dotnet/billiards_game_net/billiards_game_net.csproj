@@ -24,11 +24,11 @@
          EPDomino24, EPN256, EPN128). The matching board registers itself
          with Core at startup via ChipDetect, so one PackageReference works
          on any of them. -->
-    <PackageReference Include="GHIElectronics.Endpoint.Pins" Version="0.5.6-preview" />
-    <PackageReference Include="GHIElectronics.Endpoint.Devices.Display" Version="0.5.6-preview" />
-    <PackageReference Include="GHIElectronics.Endpoint.Devices.Touch" Version="0.5.6-preview" />
-    <PackageReference Include="GHIElectronics.Endpoint.Drawing" Version="0.5.6-preview" />
-    <PackageReference Include="GHIElectronics.Endpoint.UI" Version="0.5.6-preview" />
+    <PackageReference Include="GHIElectronics.Endpoint.Pins" Version="0.5.7-preview" />
+    <PackageReference Include="GHIElectronics.Endpoint.Devices.Display" Version="0.5.7-preview" />
+    <PackageReference Include="GHIElectronics.Endpoint.Devices.Touch" Version="0.5.7-preview" />
+    <PackageReference Include="GHIElectronics.Endpoint.Drawing" Version="0.5.7-preview" />
+    <PackageReference Include="GHIElectronics.Endpoint.UI" Version="0.5.7-preview" />
   </ItemGroup>
 
   <!-- Data files shipped with the program. F5 copies the output folder to the
