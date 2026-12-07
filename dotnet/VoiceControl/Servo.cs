@@ -9,9 +9,10 @@ namespace VoiceControl;
 internal sealed class Servo : IDisposable {
     // The pulse widths at the two ends. 0.5 ms and 2.5 ms turn most hobby
     // servos (SG90, MG90S) through a full half turn: narrow them if yours
-    // buzzes at an end, swap them if it turns the other way.
-    private const double PulseAt0DegreesMs = 0.5;
-    private const double PulseAt180DegreesMs = 2.5;
+    // buzzes at an end, swap them if it turns the other way. Swapped here:
+    // the demo's servo is mounted the other way round.
+    private const double PulseAt0DegreesMs = 2.5;
+    private const double PulseAt180DegreesMs = 0.5;
     private const int Frequency = 50;
     private const double PeriodMs = 1000.0 / Frequency;
 
