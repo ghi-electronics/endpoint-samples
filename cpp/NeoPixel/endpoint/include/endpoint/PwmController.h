@@ -1,0 +1,38 @@
+// Chip-neutral entry point for PWM setup. Call once before using a PWM
+// channel: it brings up the PWM channel and muxes its pin. Dispatches via
+// BoardSupport::Current().
+//
+//   using namespace GHIElectronics::Endpoint::Core;
+//   using namespace GHIElectronics::Endpoint::Devices::Pwm;
+//   PwmController::Initialize(EPN256::Pwm::Pin::PK5);
+//   int chip    = PwmController::GetChipId(EPN256::Pwm::Pin::PK5);
+//   int channel = PwmController::GetChannelId(EPN256::Pwm::Pin::PK5);
+//   auto pwm = PwmChannel::Create(chip, channel, 1000, 0.5);
+//   pwm.Start();
+//
+// Mirrors .NET's GHIElectronics.Endpoint.Core.PwmController.
+#pragma once
+
+#include "BoardSupport.h"
+
+namespace GHIElectronics::Endpoint::Core {
+
+struct PwmController {
+    static void Initialize(int pin) {
+        BoardSupport::Current().PwmInitialize(pin);
+    }
+
+    static void UnInitialize(int pin) {
+        BoardSupport::Current().PwmUnInitialize(pin);
+    }
+
+    static int GetChipId(int pin) {
+        return BoardSupport::Current().PwmGetChipId(pin);
+    }
+
+    static int GetChannelId(int pin) {
+        return BoardSupport::Current().PwmGetChannelId(pin);
+    }
+};
+
+}  // namespace GHIElectronics::Endpoint::Core
