@@ -91,6 +91,12 @@ int endpoint_rtc_is_valid(int* valid);
 int endpoint_rtc_set_charge_mode(int chargeMode);
 int endpoint_rtc_not_implemented(void);
 
+// Power (wakeupTimeMs: milliseconds since 1970-01-01 UTC, or -1 for none)
+int endpoint_power_sleep(int64_t wakeupTimeMs);
+int endpoint_power_shutdown(int wakeupPins, int wakeupEdge, int64_t wakeupTimeMs);
+int endpoint_power_reset(void);
+int endpoint_power_get_reset_source(int* source);
+
 // Serial port and CAN (C++ only)
 int endpoint_serial_open(const char* portName, int baudRate, int parity, int dataBits, int stopBits, int handshake,
                          void** port);
@@ -242,6 +248,32 @@ int endpoint_camera_stop_streaming(void* camera);
 int endpoint_camera_get_control(void* camera, int control, int* supported, int* minimum, int* maximum, int* step,
                                 int* defaultValue, int* value);
 int endpoint_camera_set_control(void* camera, int control, int value);
+
+// DCMI, the parallel camera interface (DcmiController). The board's part:
+// pins and drivers, the pin of the board's camera clock, the video device.
+int endpoint_dcmi_initialize(const char* port);
+int endpoint_dcmi_uninitialize(const char* port);
+int endpoint_dcmi_connect_clock(const char* port, int connect);
+int endpoint_dcmi_get_device_name(const char* port, char* buffer, int size);
+int endpoint_dcmi_find_device(const char* driver, char* buffer, int size);
+// The interface: pictures as the camera sends them or as JPEG (pixelFormat:
+// DcmiPixelFormat, Jpeg for JPEG output), the frame callback on its own thread
+typedef void (*endpoint_dcmi_frame_callback)(void* context, const uint8_t* data, int length, int width, int height,
+                                             int pixelFormat);
+int endpoint_dcmi_open(const char* deviceName, endpoint_dcmi_frame_callback frame, void* context, void** dcmi);
+int endpoint_dcmi_close(void* dcmi);
+int endpoint_dcmi_set_bus(void* dcmi, int hsyncHigh, int vsyncHigh, int pclkRising, int embedded, int dataWidth);
+int endpoint_dcmi_get_bus(void* dcmi, int* hsyncHigh, int* vsyncHigh, int* pclkRising, int* embedded, int* dataWidth);
+int endpoint_dcmi_set_clock(void* dcmi, int hz, int* actual);
+int endpoint_dcmi_get_clock(void* dcmi, int* hz);
+int endpoint_dcmi_set_format(void* dcmi, int width, int height, int pixelFormat);
+int endpoint_dcmi_get_format(void* dcmi, int* width, int* height, int* pixelFormat, int* frameSize);
+int endpoint_dcmi_set_output(void* dcmi, int output, int jpegQuality);
+int endpoint_dcmi_get_output(void* dcmi, int* output, int* jpegQuality);
+int endpoint_dcmi_capture(void* dcmi, uint8_t* buffer, int size, int timeoutMs, int* length);
+int endpoint_dcmi_start_streaming(void* dcmi);
+int endpoint_dcmi_stop_streaming(void* dcmi);
+int endpoint_dcmi_streaming(void* dcmi, int* streaming);
 
 // Network: translates a type (0=Ethernet, 1=WiFi) into the system
 // identifier for its interface ("eth0", "wlan0", ...).

@@ -1,0 +1,23 @@
+Metadata-Version: 2.4
+Name: GHIElectronics.Endpoint.Drivers.Omnivision.OV9655
+Version: 0.5.7
+Summary: OmniVision OV9655 camera driver for Endpoint's DCMI (parallel camera interface). Mirrors the .NET driver API.
+Author-email: "GHI Electronics, LLC" <support@ghielectronics.com>
+License-Expression: MIT
+Project-URL: Homepage, https://www.ghielectronics.com/
+Project-URL: Repository, https://github.com/ghi-electronics/endpoint-drivers
+Project-URL: Issues, https://github.com/ghi-electronics/endpoint-drivers/issues
+Classifier: Programming Language :: Python :: 3
+Classifier: Operating System :: POSIX :: Linux
+Requires-Python: >=3.9
+Description-Content-Type: text/markdown
+Requires-Dist: GHIElectronics.Endpoint.Core<0.6,>=0.5.7
+Requires-Dist: GHIElectronics.Endpoint.Devices.Camera<0.6,>=0.5.7
+Requires-Dist: GHIElectronics.Endpoint.Devices.Gpio<0.6,>=0.5.7
+Requires-Dist: GHIElectronics.Endpoint.Devices.I2c<0.6,>=0.5.7
+
+# GHIElectronics.Endpoint.Drivers.Omnivision.OV9655
+
+OmniVision OV9655 camera driver for Endpoint's DCMI (parallel camera interface). Mirrors the .NET driver API.
+
+Part of the [GHI Electronics Endpoint drivers](https://github.com/ghi-electronics/endpoint-drivers). See the repository README for the full driver list.

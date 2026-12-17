@@ -20,9 +20,9 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="GHIElectronics.Endpoint.Pins" Version="0.5.7-preview" />
-    <PackageReference Include="GHIElectronics.Endpoint.Drawing" Version="0.5.7-preview" />
-    <PackageReference Include="GHIElectronics.Endpoint.Drivers.Worldsemi.WS2812" Version="0.5.7-preview" />
+    <PackageReference Include="GHIElectronics.Endpoint.Pins" Version="0.5.8-preview" />
+    <PackageReference Include="GHIElectronics.Endpoint.Drawing" Version="0.5.8-preview" />
+    <PackageReference Include="GHIElectronics.Endpoint.Drivers.Worldsemi.WS2812" Version="0.5.8-preview" />
   </ItemGroup>
 
   <!-- Data files shipped with the program. F5 copies the output folder to the

@@ -20,10 +20,10 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="GHIElectronics.Endpoint.Pins" Version="0.5.7-preview" />
-    <PackageReference Include="GHIElectronics.Endpoint.Devices.Camera" Version="0.5.7-preview" />
-    <PackageReference Include="GHIElectronics.Endpoint.Devices.Display" Version="0.5.7-preview" />
-    <PackageReference Include="GHIElectronics.Endpoint.Drivers.Omnivision.OV9655" Version="0.5.7-preview" />
+    <PackageReference Include="GHIElectronics.Endpoint.Pins" Version="0.5.8-preview" />
+    <PackageReference Include="GHIElectronics.Endpoint.Devices.Camera" Version="0.5.8-preview" />
+    <PackageReference Include="GHIElectronics.Endpoint.Devices.Display" Version="0.5.8-preview" />
+    <PackageReference Include="GHIElectronics.Endpoint.Drivers.Omnivision.OV9655" Version="0.5.8-preview" />
   </ItemGroup>
 
 </Project>

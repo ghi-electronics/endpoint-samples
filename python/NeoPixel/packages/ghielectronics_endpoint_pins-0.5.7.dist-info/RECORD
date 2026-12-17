@@ -1,6 +1,6 @@
-GHIElectronics/Endpoint/Pins/__init__.py,sha256=9A13hxzEY_8j2N63OKvGOCoSIn-bFir9AdFudE-CXdg,6814
-GHIElectronics/Endpoint/Pins/_epdomino24.py,sha256=w8SR54U88R2Gbq0wo5KK4IwL_zyT4dudhkSZspp2kE0,8603
-GHIElectronics/Endpoint/Pins/_epm815.py,sha256=5TF79mj0GfsNA0Yzoo1v-chDu2jkTTvlkQrJL_Ax6Ek,16050
+GHIElectronics/Endpoint/Pins/__init__.py,sha256=VDBTUN4fEL87IvLjtX4TGxc61Apx7Gi7rv8NXbEh8CQ,8019
+GHIElectronics/Endpoint/Pins/_epdomino24.py,sha256=CYMTE1_WtlZFoNeE1YZCr7Il18QIU_AVmegnLV09S4g,8907
+GHIElectronics/Endpoint/Pins/_epm815.py,sha256=QkjC6VsVhvOBQJqov7kzDt_8shtBEj54nhM_YesySDc,18180
 GHIElectronics/Endpoint/Pins/_epn128.py,sha256=j6V9dJFa3GDY-FNasH9h8FR5VtRzZuNE5ALC6AIsRkE,27791
 GHIElectronics/Endpoint/Pins/_epn256.py,sha256=jnE_xxZH2tbC_EOKDRx8xaEt1C1Hnx-NWrfNN4PkoFA,33646
 ghielectronics_endpoint_pins-0.5.7.dist-info/INSTALLER,sha256=zuuue4knoyJ-UwPPXg8fezS7VCrXJQrAP7zeNuwvFQg,4

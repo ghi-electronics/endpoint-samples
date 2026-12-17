@@ -19,9 +19,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="GHIElectronics.Endpoint.Pins" Version="0.5.7-preview" />
-    <PackageReference Include="GHIElectronics.Endpoint.Devices.Sound" Version="0.5.7-preview" />
-    <PackageReference Include="GHIElectronics.Endpoint.Devices.UsbHost" Version="0.5.7-preview" />
+    <PackageReference Include="GHIElectronics.Endpoint.Pins" Version="0.5.8-preview" />
+    <PackageReference Include="GHIElectronics.Endpoint.Devices.Sound" Version="0.5.8-preview" />
+    <PackageReference Include="GHIElectronics.Endpoint.Devices.UsbHost" Version="0.5.8-preview" />
     <!-- Speech to text on the board (Apache-2.0); brings ONNX Runtime with it -->
     <PackageReference Include="org.k2fsa.sherpa.onnx" Version="2.0.3" />
   </ItemGroup>

@@ -20,9 +20,9 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="GHIElectronics.Endpoint.Pins" Version="0.5.7-preview" />
-    <PackageReference Include="GHIElectronics.Endpoint.Native" Version="0.5.7-preview" />
-    <PackageReference Include="GHIElectronics.Endpoint.Devices.Rtc" Version="0.5.7-preview" />
+    <PackageReference Include="GHIElectronics.Endpoint.Pins" Version="0.5.8-preview" />
+    <PackageReference Include="GHIElectronics.Endpoint.Native" Version="0.5.8-preview" />
+    <PackageReference Include="GHIElectronics.Endpoint.Devices.Rtc" Version="0.5.8-preview" />
   </ItemGroup>
 
 </Project>

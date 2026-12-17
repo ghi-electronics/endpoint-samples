@@ -186,6 +186,17 @@ struct EPM815 {
     // rate. Playback sends slots 0-1, recording takes slots 0-1; 16-bit
     // samples, 1 or 2 channels, standard rates from 8 to 96 kHz. Recording
     // runs on the playback clocks, so playback and recording use the same rate.
+    // The DCMI (parallel camera interface), for Devices::Camera::DcmiController.
+    // Its pins are free until a DcmiController is created, and given back when
+    // it is destroyed.
+    struct Dcmi {
+        // The DCMI, 8-bit: PA4 (HSYNC), PG9 (VSYNC), PA6 (PIXCLK), PH9, PH10,
+        // PG10, PH12, PE4, PI4, PE5, PB9 (D0 to D7). PA13 gives the camera its
+        // clock from the board, only while that clock is on. Shares PA4 and PA6
+        // with the ADC and DAC, PH10, PB9 and PE5 with PWM and DigitalSignal.
+        static constexpr const char* Dcmi1 = "DCMI";
+    };
+
     struct Sai {
         // I2S2 (ST's SAI2 block): PE0 (MCLK), PD13 (SCK, bit clock), PD12 (FS,
         // frame clock), PD11 (SD A, data out: playback), PF11 (SD B, data in:
@@ -230,6 +241,17 @@ struct EPM815 {
     // The watchdog, for Devices::Watchdog (the same API as TinyCLR)
     struct Watchdog {
         static constexpr const char* Id = "EPM815.Watchdog";
+    };
+
+    // The pins that can start the board again after Native::Power::Shutdown
+    // (the same API as TinyCLR). OR them together to let any of them wake the board.
+    struct WakeupPin {
+        static constexpr int PA0 = 1 << 0;   // wakeup input 1
+        static constexpr int PA2 = 1 << 1;   // wakeup input 2
+        static constexpr int PC13 = 1 << 2;  // wakeup input 3
+        static constexpr int PI8 = 1 << 3;   // wakeup input 4
+        static constexpr int PI11 = 1 << 4;  // wakeup input 5
+        static constexpr int PC1 = 1 << 5;   // wakeup input 6
     };
 
     // SD cards and USB drives, for Devices::Storage
