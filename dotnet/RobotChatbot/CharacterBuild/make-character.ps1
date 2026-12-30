@@ -2,11 +2,13 @@
 #
 #   powershell -ExecutionPolicy Bypass -File make-character.ps1 <videos folder> [-Fps 24] [-Name name]
 #
+# how-to-make-your-own-character.md explains every step, with the prompts for the videos.
+#
 # Videos: idle.mp4 and talk.mp4 are needed; idle2, smile and thinking
 # are optional. Every video should start and end on the same
-# pose. The result goes to Characters\<name> next to this script: each folder
-# there is one assistant to switch between. The program carries them all, so the
-# next F5 puts the new character on the board.
+# pose. The result goes to the project's Characters\<name>: each folder there is
+# one assistant to switch between. The program carries them all; Character in
+# Settings.cs is the one it starts with.
 # Needs ffmpeg.
 #
 # Optional about.txt in the videos folder: the first line is the assistant's name,
@@ -59,12 +61,16 @@ function Find-Speech([string]$ffmpeg, [string]$video, [double]$length) {
 
 $Videos = (Resolve-Path -LiteralPath $Videos).Path.TrimEnd('\')
 if (-not $Name) { $Name = Split-Path -Leaf $Videos }
+# The name becomes a folder on the board, and "waiting" has its own meaning there (Assistant/Cast.cs)
+if ($Name -notmatch '^[A-Za-z0-9_-]+$' -or $Name -match 'waiting') {
+    throw "'$Name' cannot be the character's name: use only letters, digits, - and _ (and not the word waiting), or give another one with -Name"
+}
 foreach ($clip in $required) {
     if (-not (Test-Path -LiteralPath "$Videos\$clip.mp4")) { throw "$Videos has no $clip.mp4" }
 }
 $ffmpeg = Find-Program 'ffmpeg.exe' "$env:LOCALAPPDATA\Microsoft\WinGet\Packages" 'install it with: winget install Gyan.FFmpeg'
 
-$output = Join-Path $PSScriptRoot "Characters\$Name"
+$output = Join-Path (Split-Path -Parent $PSScriptRoot) "Characters\$Name"
 $settingsFile = Join-Path $output 'character.json'
 New-Item -ItemType Directory -Force $output | Out-Null
 
@@ -80,7 +86,7 @@ foreach ($clip in ($required + $optional)) {
     $filter = "fps=$Fps,scale=${size}:${size}:force_original_aspect_ratio=increase:flags=lanczos,crop=${size}:${size}"
     & $ffmpeg -v error -y -i $video -an -vf $filter -c:v mjpeg -q:v 3 -pix_fmt yuvj420p -f mjpeg $target
     if ($LASTEXITCODE -ne 0) { throw "ffmpeg could not convert $video" }
-    # small gray copies: the chatbot switches clips where her head is in the same place
+    # small gray copies: the chatbot switches clips where the head is in the same place
     & $ffmpeg -v error -y -f mjpeg -i $target -vf "scale=${thumb}:${thumb}:flags=area" -pix_fmt gray -f rawvideo "$output\$clip.thumb"
     if ($LASTEXITCODE -ne 0) { throw "ffmpeg could not make the previews of $video" }
     # count the pictures: each one starts with the bytes FF D8 FF
@@ -91,7 +97,7 @@ foreach ($clip in ($required + $optional)) {
     if ($clip -eq 'talk') { $talk = $frames }
 }
 
-# The part of talk.mp4 in which she speaks: that is what plays while the chatbot talks
+# The part of talk.mp4 with speech in it: that is what plays while the chatbot talks
 $speech = Find-Speech $ffmpeg "$Videos\talk.mp4" ($talk / $Fps)
 if ($speech) {
     $talkFrom = [Math]::Max(0, [int][Math]::Floor($speech[0] * $Fps))
@@ -102,7 +108,7 @@ if (-not $speech -or $talkTo - $talkFrom -lt $Fps / 2) {
     $talkTo = [int]($talk * 0.9)
     'talk: no clear speech in its sound, using the middle of the video'
 }
-'talk: pictures {0} to {1} are played while she speaks' -f $talkFrom, $talkTo
+'talk: pictures {0} to {1} are played while it speaks' -f $talkFrom, $talkTo
 
 $character = [ordered]@{ name = $Name; width = $size; height = $size; fps = $Fps; talkFrom = $talkFrom; talkTo = $talkTo }
 if (Test-Path -LiteralPath "$Videos\about.txt") {
@@ -113,4 +119,4 @@ if (Test-Path -LiteralPath "$Videos\about.txt") {
 }
 [IO.File]::WriteAllText($settingsFile, ($character | ConvertTo-Json -Compress))
 "Wrote $output"
-'Press F5 to put it on the board'
+"To show it: set Character = `"$Name`" in Settings.cs, then press F5"

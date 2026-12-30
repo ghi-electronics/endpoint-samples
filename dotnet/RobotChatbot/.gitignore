@@ -3,3 +3,6 @@ openaikey.txt
 openapikey.txt
 chatbot.json
 network.json
+
+# The videos your own character is made from
+CharacterBuild/**/*.mp4

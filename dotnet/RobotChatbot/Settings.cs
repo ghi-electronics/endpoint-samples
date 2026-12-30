@@ -83,8 +83,12 @@ internal sealed class Settings {
     /// <summary>Show her face on the display</summary>
     public bool Face { get; set; } = true;
 
-    /// <summary>One character folder to use; empty: all those shipped with the program ("characters" next to it)</summary>
-    public string CharacterFolder { get; set; } = "";
+    /// <summary>
+    /// The face shown at the start: the name of a folder in Characters. To make
+    /// your own, see CharacterBuild/how-to-make-your-own-character.md. Set here,
+    /// not in chatbot.json: a new face needs a new F5 anyway.
+    /// </summary>
+    public const string Character = "mycharacter";
 
     /// <summary>What she says when an answer takes a moment (recorded in her voice the first time)</summary>
     public List<string> Fillers { get; set; } = ["Hmm, let me think.", "Let me see...", "Okay, one moment.", "Good question, let me think."];

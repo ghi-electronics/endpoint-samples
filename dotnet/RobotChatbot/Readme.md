@@ -60,7 +60,7 @@ While it runs, the sound from the microphone is sent to OpenAI.
 - **How it behaves:** edit `Prompts/default_rule.md` (language and greeting), then press F5. You can add more `.md` files: rules in `Prompts`, facts it should know in `Prompts/Knowledge`.
 - **Settings:** `chatbot.json` on the ENDPOINT drive, written at the first start: volume, voice, model, time zone and more. `Settings.cs` explains each one.
 - **Memory:** schedules, conversations and things to remember are text files in `/data/assistant` on the board.
-- **Face:** `make-character.ps1` turns your own short videos into a face. The notes at its top explain how.
+- **Face:** make your own character from a picture and a few short AI videos. [How to make your own character](CharacterBuild/how-to-make-your-own-character.md) has every step, the prompts and the script.
 
 ## 3D files
 

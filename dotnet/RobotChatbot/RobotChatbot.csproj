@@ -39,7 +39,7 @@
   <!-- Data files shipped with the program. F5 copies the output folder to the
        board, so the app reads them at runtime from AppContext.BaseDirectory. -->
   <ItemGroup>
-    <!-- Her face, made by make-character.ps1. With more than one folder here the user can ask to switch -->
+    <!-- The faces, made by CharacterBuild/make-character.ps1. With more than one folder here the user can ask to switch -->
     <None Update="Characters\**\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <!-- The rules she follows: change them freely, then deploy again -->
     <None Update="Prompts\**\*.md" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />

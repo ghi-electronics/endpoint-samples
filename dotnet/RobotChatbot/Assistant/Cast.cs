@@ -1,8 +1,8 @@
 // The assistants on this device, one shown at a time. Each has its own
-// character folder (made by make-character.ps1 into Characters and shipped
+// character folder (made by CharacterBuild/make-character.ps1 into Characters and shipped
 // inside the program, so every deploy carries them all); they share the
-// memory and the schedules. The first one (by folder name) is shown every time
-// the program starts.
+// memory and the schedules. Settings.Character is the one shown every time the
+// program starts.
 
 namespace Chatbot;
 
@@ -46,15 +46,18 @@ internal sealed class Cast {
     public static string? WaitingFolder() => Characters(Folder, waiting: true).FirstOrDefault();
 
     /// <summary>
-    /// The folder set in the settings; else every character shipped with the
-    /// program. Each persona's voice comes from the "voice:" line of
+    /// Every character shipped with the program, Settings.Character first.
+    /// Each persona's voice comes from the "voice:" line of
     /// Prompts/Characters/&lt;id&gt;.md; without it, from the settings.
     /// </summary>
     public static Cast Load(Settings settings) {
-        var folders = !string.IsNullOrWhiteSpace(settings.CharacterFolder) ? new[] { settings.CharacterFolder }
-            : Characters(Folder, waiting: false);
+        var folders = Characters(Folder, waiting: false)
+            .OrderBy(f => Path.GetFileName(f) != Settings.Character).ToArray();     // stable: the others stay sorted
         if (folders.Length == 0) {
             throw new InvalidOperationException($"No characters in {Folder}: run make-character, then build again");
+        }
+        if (Path.GetFileName(folders[0]) != Settings.Character) {
+            Log.Write($"No character \"{Settings.Character}\" in {Folder} (Character in Settings.cs): showing {Path.GetFileName(folders[0])}");
         }
         var all = new List<Persona>();
         foreach (var folder in folders) {
