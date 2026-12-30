@@ -1,0 +1,5 @@
+# Your own key and settings belong on the SD card, never in the source
+openaikey.txt
+openapikey.txt
+chatbot.json
+network.json

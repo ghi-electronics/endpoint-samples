@@ -1,0 +1,57 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <!-- The .NET version in the Endpoint firmware -->
+    <TargetFramework>net11.0</TargetFramework>
+    <RootNamespace>Chatbot</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- The board has 128 MB and no swap: keep the memory small. No background GC thread, no culture data. -->
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <!-- OpenAI's Realtime API and the speech "instructions" are marked "for evaluation" -->
+    <NoWarn>$(NoWarn);OPENAI001;OPENAI002</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Give freed memory back to Linux sooner (0 = never bother, 9 = most) -->
+    <RuntimeHostConfigurationOption Include="System.GC.ConserveMemory" Value="5" />
+  </ItemGroup>
+
+  <!-- Endpoint libraries from NuGet. The audio board is on SAI2, with the
+       Everest ES8311 (speaker) and ES7210 (microphones) set up over I2C4. -->
+  <ItemGroup>
+    <PackageReference Include="GHIElectronics.Endpoint.Core" Version="0.5.8-preview" />
+    <PackageReference Include="GHIElectronics.Endpoint.Pins" Version="0.5.8-preview" />
+    <PackageReference Include="GHIElectronics.Endpoint.Devices.Display" Version="0.5.8-preview" />
+    <PackageReference Include="GHIElectronics.Endpoint.Devices.Network" Version="0.5.8-preview" />
+    <PackageReference Include="GHIElectronics.Endpoint.Devices.Sai" Version="0.5.8-preview" />
+    <PackageReference Include="GHIElectronics.Endpoint.Drawing" Version="0.5.8-preview" />
+    <PackageReference Include="GHIElectronics.Endpoint.Drivers.Everest.ES8311" Version="0.5.8-preview" />
+    <PackageReference Include="GHIElectronics.Endpoint.Drivers.Everest.ES7210" Version="0.5.8-preview" />
+    <PackageReference Include="System.Device.Gpio" Version="4.2.0" />
+    <PackageReference Include="System.Drawing.Common" Version="9.0.0" />
+  </ItemGroup>
+
+
+  <!-- Data files shipped with the program. F5 copies the output folder to the
+       board, so the app reads them at runtime from AppContext.BaseDirectory. -->
+  <ItemGroup>
+    <!-- Her face, made by make-character.ps1. With more than one folder here the user can ask to switch -->
+    <None Update="Characters\**\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <!-- The rules she follows: change them freely, then deploy again -->
+    <None Update="Prompts\**\*.md" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <!-- What she says while the system cannot be reached -->
+    <None Update="Voice\*.wav" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <!-- Time zone data (public domain, from Linux's /usr/share/zoneinfo): the board's firmware has none -->
+    <None Update="zoneinfo\**\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Pinned: the Realtime API still changes between versions -->
+    <PackageReference Include="OpenAI" Version="2.15.0" />
+  </ItemGroup>
+
+</Project>
